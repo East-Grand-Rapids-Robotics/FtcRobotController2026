@@ -50,16 +50,17 @@ public class Thing extends LinearOpMode {
         }
 //        sleep(5000);
         //SHOOT!!!!
+        openpollen.setPosition(1);
+        ((DcMotorEx) shootLpollen).setVelocity(2010);
+        sleep(5000);
         openpollen.setPosition(0);
         ((DcMotorEx) shootLpollen).setVelocity(2000);
-        sleep(5000);
-        openpollen.setPosition(1);
-        ((DcMotorEx) shootLpollen).setVelocity(1500);
         while (opModeIsActive() && motors[0].isBusy()) {
             telemetry.addData("Current", motors[0].getCurrentPosition());
             telemetry.update();
         }
         //start moving here
+        sleep(2000);
         int target = motors[0].getCurrentPosition() - 200;
         //24 inches =1000 ticks, 1000 ticks=90 degree turn 1900
         for (DcMotor motor : motors) {
@@ -102,7 +103,7 @@ public class Thing extends LinearOpMode {
             telemetry.addData("Current", motors[0].getCurrentPosition());
             telemetry.update();
         }
-        strafeLeft(0.5, 900);
+        strafeLeft(0.5, 600);
         while (opModeIsActive() && motors[0].isBusy()) {
             telemetry.addData("Target", target);
             telemetry.addData("Current", motors[0].getCurrentPosition());

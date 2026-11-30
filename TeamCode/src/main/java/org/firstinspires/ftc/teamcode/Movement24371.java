@@ -21,8 +21,8 @@ public class Movement24371 extends LinearOpMode {
   private static final double ALIGN_MIN_TURN = 0.08;        // enough power to actually move the robot
   private static final double ALIGN_TOLERANCE_DEG = 1.5;    // "on center" when bearing is within this
 
-  private static final double RANGE_TARGET = 100; // TODO Tune this to the shootings in the units of measure that FTC.pose.range gives
-  private static final double RANGE_TOLERANCE = 5; // TODO Tune this to the shootings in the units of measure that FTC.pose.range gives
+  private static final double RANGE_TARGET = 63.2; // TODO Tune this to the shootings in the units of measure that FTC.pose.range gives
+  private static final double RANGE_TOLERANCE = 2; // TODO Tune this to the shootings in the units of measure that FTC.pose.range gives
   private AprilTagDetector tags;
   private boolean aligned = false;
 

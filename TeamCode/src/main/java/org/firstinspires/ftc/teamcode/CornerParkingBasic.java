@@ -49,6 +49,12 @@ import com.qualcomm.robotcore.hardware.Servo;
                 motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             }
             //start moving here
+            while (opModeIsActive() && motors[0].isBusy()) {
+//                telemetry.addData("Ta rget", target);
+                telemetry.addData("Current", motors[0].getCurrentPosition());
+                telemetry.update();
+                //idle();
+            }
             int target = motors[0].getCurrentPosition() + 400;
             //24 inches =1000 ticks, 1000 ticks=90 degree turn 1900
             for (DcMotor motor : motors) {

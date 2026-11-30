@@ -90,14 +90,14 @@ public class AprilTagDetector {
             if (detection instanceof AprilTagClusterDetection && detection.ftcPose != null) {
                 AprilTagClusterDetection cluster = (AprilTagClusterDetection) detection;
                 if (cluster.metadata.name.contains("SCORING")
-                        && (closest == null || cluster.ftcPose.range < closest.ftcPose.range)) {
+                        && (closest == null || cluster.ftcPose.range < closest.ftcPose.range))
                     closest = cluster;
                 }
             }
-        }
+
         return closest;
     }
-
+    //|| cluster.metadata.name.contains("AUDIENCE"))
     /** True if the camera sees the tag with this id right now. */
     public boolean seesTag(int id) {
         return getTag(id) != null;
