@@ -89,11 +89,13 @@ public class AprilTagDetector {
         for (AprilTagDetection detection : aprilTag.getDetections()) {
             if (detection instanceof AprilTagClusterDetection && detection.ftcPose != null) {
                 AprilTagClusterDetection cluster = (AprilTagClusterDetection) detection;
-                if (cluster.metadata.name.contains("SCORING")
-                        && (closest == null || cluster.ftcPose.range < closest.ftcPose.range))
+                if ((cluster.metadata.name.contains("SCORING") || cluster.metadata.name.contains("AUDIENCE")) //CHANGE IF NEEDED
+                        && Math.abs(cluster.ftcPose.roll) <= 90
+                        && (closest == null || cluster.ftcPose.range < closest.ftcPose.range)) {
                     closest = cluster;
                 }
             }
+        }
 
         return closest;
     }

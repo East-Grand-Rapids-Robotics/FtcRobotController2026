@@ -95,7 +95,7 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
         for (DcMotor motor : motors) {
             motor.setTargetPosition(target);
             motor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-            motor.setPower((1));
+            motor.setPower(0.5);
         }
         while (opModeIsActive() && motors[0].isBusy()) {
             telemetry.addData("Current", motors[0].getCurrentPosition());
