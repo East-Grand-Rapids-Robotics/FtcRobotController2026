@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -10,8 +9,20 @@ import com.qualcomm.robotcore.util.Range;
 import org.firstinspires.ftc.robotcore.external.JavaUtil;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 
-@TeleOp(name = "24371Movement (Blocks to Java)")
-public class Movement24371 extends LinearOpMode {
+/*
+ * The team's TeleOp. All the driving code lives here, but this class has no @TeleOp label,
+ * so it doesn't appear on the Driver Station by itself. Pick "24371MovementRED" or
+ * "24371MovementBLUE" instead (Movement24371RED / Movement24371BLUE). They only set the
+ * alliance, so auto-aim targets our own hive and never the other alliance's.
+ * Make changes here, not in those two files, so both colors stay the same.
+ */
+public abstract class Movement24371 extends LinearOpMode {
+
+  private final Alliance alliance;
+
+  protected Movement24371(Alliance alliance) {
+    this.alliance = alliance;
+  }
 
   // Auto-align to a scoring hive while gamepad 1 holds dpad down.
   // Tune these on the robot. If it overshoots and wobbles, lower ALIGN_GAIN or ALIGN_MAX_TURN.
@@ -70,12 +81,16 @@ public class Movement24371 extends LinearOpMode {
     intake.setDirection(DcMotor.Direction.REVERSE);
     tags = new AprilTagDetector(hardwareMap);
     // Put initialization blocks here.
+    telemetry.addData("Alliance", alliance);
+    telemetry.addData(">", "Auto-aim targets %s hives only. Wrong color? Stop and pick the other OpMode.", alliance);
+    telemetry.update();
     waitForStart();
     motor_multiplier = 0.8;
     if (opModeIsActive()) {
       // Put run blocks here.
     }
     while (opModeIsActive()) {
+      telemetry.addData("Alliance", alliance);
       telemetry.addData("T on", Double.parseDouble(JavaUtil.formatNumber(gamepad2.right_trigger, (int) shootLpollen.getPower())));
       telemetry.addData("Intake RPM", Double.parseDouble(JavaUtil.formatNumber(((DcMotorEx) intake).getVelocity(), 2)));
       telemetry.addData("Shooter rpmL", Double.parseDouble(JavaUtil.formatNumber(((DcMotorEx) shootLpollen).getVelocity(), 2)));
@@ -123,6 +138,7 @@ public class Movement24371 extends LinearOpMode {
           moveToRange();
         } else {
           aligned = false;
+          in_range = false;
           bl.setPower(motor_multiplier * gamepad1.left_stick_x * -1 + motor_multiplier * gamepad1.right_stick_x + motor_multiplier * gamepad1.left_stick_y * -1);
           br.setPower(motor_multiplier * gamepad1.left_stick_x + motor_multiplier * gamepad1.right_stick_x * -1 + motor_multiplier * gamepad1.left_stick_y * -1);
           fl.setPower(motor_multiplier * gamepad1.left_stick_x + motor_multiplier * gamepad1.right_stick_x + motor_multiplier * gamepad1.left_stick_y * -1);
@@ -135,7 +151,7 @@ public class Movement24371 extends LinearOpMode {
   }
 
   private void moveToRange() {
-    AprilTagClusterDetection hive = tags.getScoringCluster();
+    AprilTagClusterDetection hive = tags.getScoringCluster(alliance);
     if (hive == null) {
       setRangePower(0);
       in_range = false;
@@ -178,7 +194,7 @@ public class Movement24371 extends LinearOpMode {
    * visible, and rumbles both gamepads once when the robot first gets on center.
    */
   private void alignToScoringHive() {
-    AprilTagClusterDetection hive = tags.getScoringCluster();
+    AprilTagClusterDetection hive = tags.getScoringCluster(alliance);
     if (hive == null) {
       setTurnPower(0);
       aligned = false;

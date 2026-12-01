@@ -80,16 +80,18 @@ public class AprilTagDetector {
     }
 
     /**
-     * The closest scoring hive the camera sees right now ("RED SCORING" or "BLUE SCORING"),
-     * otherwise null. Its ftcPose is measured to the center of the hive, not to one tag,
+     * The closest tipped-up hive of our alliance's color that the camera sees right now,
+     * otherwise null. The other alliance's hives are never returned.
+     * Its ftcPose is measured to the center of the hive, not to one tag,
      * and it still works when only some of the hive's four tags are visible.
      */
-    public AprilTagClusterDetection getScoringCluster() {
+    public AprilTagClusterDetection getScoringCluster(Alliance alliance) {
         AprilTagClusterDetection closest = null;
         for (AprilTagDetection detection : aprilTag.getDetections()) {
             if (detection instanceof AprilTagClusterDetection && detection.ftcPose != null) {
                 AprilTagClusterDetection cluster = (AprilTagClusterDetection) detection;
                 if ((cluster.metadata.name.contains("SCORING") || cluster.metadata.name.contains("AUDIENCE")) //CHANGE IF NEEDED
+                        && cluster.metadata.name.startsWith(alliance.name())   // only our color's hives
                         && Math.abs(cluster.ftcPose.roll) <= 90
                         && (closest == null || cluster.ftcPose.range < closest.ftcPose.range)) {
                     closest = cluster;
