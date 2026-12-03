@@ -34,6 +34,8 @@ public abstract class Movement24371 extends LinearOpMode {
 
   private static final double RANGE_TARGET = 63.2; // TODO Tune this to the shootings in the units of measure that FTC.pose.range gives
   private static final double RANGE_TOLERANCE = 2; // TODO Tune this to the shootings in the units of measure that FTC.pose.range gives
+
+  private static final double RANGE_GAIN = 0.03;            // TODO Tune this to achieve move smoothness on range
   private AprilTagDetector tags;
   private boolean aligned = false;
 
@@ -161,9 +163,10 @@ public abstract class Movement24371 extends LinearOpMode {
 
     // Positive bearing means the hive is to the left, so turn counterclockwise.
     double range = hive.ftcPose.range;
+    double error = range - RANGE_TARGET;
     telemetry.addData("Align", "%s  bearing %.1f deg  range %.1f in  (%d%% of tags)",
             hive.metadata.name, hive.ftcPose.bearing, hive.ftcPose.range, hive.percentClusterFound);
-    if (Math.abs(range-RANGE_TARGET) <= RANGE_TOLERANCE) {
+    if (Math.abs(error) <= RANGE_TOLERANCE) {
       setRangePower(0);
       if (!in_range) {
         gamepad1.rumble(300);
@@ -173,13 +176,7 @@ public abstract class Movement24371 extends LinearOpMode {
       return;
     }
     in_range = false;
-
-    if (range < RANGE_TARGET) {
-      setRangePower(0.5);
-    }
-    if (range > RANGE_TARGET) {
-      setRangePower(-0.5);
-    }
+    setRangePower(Range.clip(-error * RANGE_GAIN,-0.5,0.5));
   }
 
   private void setRangePower(double power) {
