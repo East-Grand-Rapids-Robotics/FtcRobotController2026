@@ -19,6 +19,8 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
 
     Servo flowerpick;
 
+    Servo pollenblock;
+
     DcMotor intake;
 
     @Override
@@ -32,8 +34,9 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
         br = hardwareMap.get(DcMotor.class, "br");
         fl = hardwareMap.get(DcMotor.class, "fl");
         fr = hardwareMap.get(DcMotor.class, "fr");
-        flowerpick = hardwareMap.get(Servo.class, "flowerpick");
         //nectaropen = hardwareMap.get(Servo.class, "necter open");
+        flowerpick = hardwareMap.get(Servo.class, "flowerpick");
+        pollenblock = hardwareMap.get(Servo.class, "pollenblock");
         openpollen = hardwareMap.get(Servo.class, "open pollen");
         shootLpollen = hardwareMap.get(DcMotor.class, "shoot L pollen");
         intake = hardwareMap.get(DcMotor.class, "intake");
@@ -48,6 +51,7 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
         };
 
         waitForStart();
+        pollenblock.setPosition(0.25);
         ((DcMotorEx) shootLpollen).setVelocity(2010);
         openpollen.setPosition(1);
         for (DcMotor motor : motors) {
@@ -129,12 +133,13 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
         }
         flowerpick.setPosition(0);
         sleep(1000);
-        strafeLeft(0.5, 2000);
+        strafeLeft(0.5, 1700);
         while (opModeIsActive() && motors[0].isBusy()) {
             telemetry.addData("Target", target);
             telemetry.addData("Current", motors[0].getCurrentPosition());
             telemetry.update();
         }
+        flowerpick.setPosition(0);
         sleep(2000);
         //intake.setPower(0.5);
 //        sleep(1000);

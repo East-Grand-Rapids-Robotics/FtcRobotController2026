@@ -32,6 +32,7 @@ public abstract class Movement24371 extends LinearOpMode {
   private static final double ALIGN_MIN_TURN = 0.08;        // enough power to actually move the robot
   private static final double ALIGN_TOLERANCE_DEG = 1.5;    // "on center" when bearing is within this
 
+  
   private static final double RANGE_TARGET = 63.2; // TODO Tune this to the shootings in the units of measure that FTC.pose.range gives
   private static final double RANGE_TOLERANCE = 2; // TODO Tune this to the shootings in the units of measure that FTC.pose.range gives
 
@@ -43,6 +44,8 @@ public abstract class Movement24371 extends LinearOpMode {
 
   private Servo necteropen;
   private Servo openpollen;
+  private Servo  flowerpick;
+  private Servo pollenblock;
   private DcMotor bl;
   private DcMotor fl;
   private DcMotor intake;
@@ -66,6 +69,8 @@ public abstract class Movement24371 extends LinearOpMode {
 
     necteropen = hardwareMap.get(Servo.class, "necter open");
     openpollen = hardwareMap.get(Servo.class, "open pollen");
+    flowerpick = hardwareMap.get(Servo.class, "flowerpick");
+    pollenblock = hardwareMap.get(Servo.class, "pollenblock");
     bl = hardwareMap.get(DcMotor.class, "bl");
     fl = hardwareMap.get(DcMotor.class, "fl");
     intake = hardwareMap.get(DcMotor.class, "intake");
@@ -112,6 +117,16 @@ public abstract class Movement24371 extends LinearOpMode {
           rollerL.setPower(0);
           rollerR.setPower(0);
         }
+      }
+      if (gamepad1.a) {
+        pollenblock.setPosition(0.25);
+      } else {
+        pollenblock.setPosition(0);
+      }
+      if (gamepad1.b) {
+        flowerpick.setPosition(1);
+      } else {
+        flowerpick.setPosition(0);
       }
       if (gamepad2.right_trigger == 1) {
         ((DcMotorEx) shootRnectar).setVelocity(-2050);
