@@ -51,7 +51,7 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
         };
 
         waitForStart();
-        pollenblock.setPosition(0);
+        pollenblock.setPosition(0.25);
         ((DcMotorEx) shootLpollen).setVelocity(2010);
         openpollen.setPosition(1);
         for (DcMotor motor : motors) {
@@ -133,23 +133,13 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
         }
         flowerpick.setPosition(0);
         sleep(1000);
-        strafeLeft(0.5, 2000);
+        strafeLeft(0.5, 1700);
         while (opModeIsActive() && motors[0].isBusy()) {
             telemetry.addData("Target", target);
             telemetry.addData("Current", motors[0].getCurrentPosition());
             telemetry.update();
         }
-        target = motors[0].getCurrentPosition() + 300; //ADJUST, THIS BACKS IN UP IN PARK!!!
-        for (DcMotor motor : motors) {
-            motor.setTargetPosition(target);
-            motor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-            motor.setPower(0.5);
-        }
-        while (opModeIsActive() && motors[0].isBusy()) {
-            telemetry.addData("Target", target);
-            telemetry.addData("Current", motors[0].getCurrentPosition());
-            telemetry.update();
-        }
+        flowerpick.setPosition(0);
         sleep(2000);
         //intake.setPower(0.5);
 //        sleep(1000);
