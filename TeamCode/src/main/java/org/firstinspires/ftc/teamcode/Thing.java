@@ -9,6 +9,8 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 @Autonomous
 public class Thing extends LinearOpMode {
+    Servo  flowerpick;
+    Servo pollenblock;
     DcMotor bl;
     DcMotor br;
     DcMotor fl;
@@ -28,6 +30,8 @@ public class Thing extends LinearOpMode {
         br = hardwareMap.get(DcMotor.class, "br");
         fl = hardwareMap.get(DcMotor.class, "fl");
         fr = hardwareMap.get(DcMotor.class, "fr");
+        flowerpick = hardwareMap.get(Servo.class, "flowerpick");
+        pollenblock = hardwareMap.get(Servo.class, "pollenblock");
         //nectaropen = hardwareMap.get(Servo.class, "necter open");
         openpollen = hardwareMap.get(Servo.class, "open pollen");
         shootLpollen = hardwareMap.get(DcMotor.class, "shoot L pollen");
@@ -50,6 +54,7 @@ public class Thing extends LinearOpMode {
         }
 //        sleep(5000);
         //SHOOT!!!!
+        pollenblock.setPosition(0);
         openpollen.setPosition(1);
         ((DcMotorEx) shootLpollen).setVelocity(2010);
         sleep(5000);
