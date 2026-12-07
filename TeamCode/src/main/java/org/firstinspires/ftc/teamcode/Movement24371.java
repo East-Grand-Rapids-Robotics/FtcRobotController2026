@@ -34,7 +34,7 @@ public abstract class Movement24371 extends LinearOpMode {
 
   
   private static final double RANGE_TARGET = 63.2; // TODO Tune this to the shootings in the units of measure that FTC.pose.range gives
-  private static final double RANGE_TOLERANCE = 2; // TODO Tune this to the shootings in the units of measure that FTC.pose.range gives
+  private static final double RANGE_TOLERANCE = 1; // TODO Tune this to the shootings in the units of measure that FTC.pose.range gives
 
   private static final double RANGE_GAIN = 0.03;            // TODO Tune this to achieve move smoothness on range
   private AprilTagDetector tags;

@@ -67,7 +67,7 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
         //SHOOT!!!!!
         openpollen.setPosition(1);
         ((DcMotorEx) shootLpollen).setVelocity(2010);
-        sleep(5000);
+        sleep(6000);
         openpollen.setPosition(0);
         sleep(5000);
         ((DcMotorEx) shootLpollen).setVelocity(2000);
@@ -99,7 +99,7 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
         for (DcMotor motor : motors) {
             motor.setTargetPosition(target);
             motor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-            motor.setPower(0.5);
+            motor.setPower(0.7);
         }
         while (opModeIsActive() && motors[0].isBusy()) {
             telemetry.addData("Current", motors[0].getCurrentPosition());
@@ -117,7 +117,6 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
         }
         sleep(3000);
         openpollen.setPosition(1);
-        sleep(1000);
         turnCC(0.5, 200);
         target = motors[0].getCurrentPosition() - 300;
         //24 inches =1000 ticks, 1000 ticks=90 degree turn 1900
@@ -133,7 +132,7 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
         }
         flowerpick.setPosition(0);
         sleep(1000);
-        strafeLeft(0.5, 1700);
+        strafeLeft(1, 1800);
         while (opModeIsActive() && motors[0].isBusy()) {
             telemetry.addData("Target", target);
             telemetry.addData("Current", motors[0].getCurrentPosition());
