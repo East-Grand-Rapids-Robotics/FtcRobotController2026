@@ -131,12 +131,12 @@ public abstract class Movement24371 extends LinearOpMode {
       if (gamepad2.right_trigger == 1) {
         ((DcMotorEx) shootRnectar).setVelocity(-2050);
       } else {
-        ((DcMotorEx) shootRnectar).setVelocity(-1500);
+        ((DcMotorEx) shootRnectar).setVelocity(-2050);
       }
       if (gamepad2.left_trigger == 1) {
         ((DcMotorEx) shootLpollen).setVelocity(2000);
       } else {
-        ((DcMotorEx) shootLpollen).setVelocity(1500);
+        ((DcMotorEx) shootLpollen).setVelocity(2000);
       }
       if (gamepad2.b) {
         necteropen.setPosition(1);

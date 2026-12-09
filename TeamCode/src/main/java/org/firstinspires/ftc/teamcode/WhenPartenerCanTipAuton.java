@@ -106,7 +106,15 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
             telemetry.update();
         }
         intake.setPower(1);
-        sleep(4000);
+
+        while (opModeIsActive() && motors[0].isBusy()) {
+            telemetry.addData("Target", target);
+            telemetry.addData("Current", motors[0].getCurrentPosition());
+            telemetry.update();
+        }
+
+
+        //sleep(4000);
         openpollen.setPosition(0);
         sleep(2000);
         openpollen.setPosition(0);
@@ -138,7 +146,7 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
             telemetry.addData("Current", motors[0].getCurrentPosition());
             telemetry.update();
         }
-        flowerpick.setPosition(0);
+        pollenblock.setPosition(0);
         sleep(2000);
         //intake.setPower(0.5);
 //        sleep(1000);
