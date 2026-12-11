@@ -53,7 +53,7 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
         waitForStart();
         pollenblock.setPosition(0.25);
         ((DcMotorEx) shootLpollen).setVelocity(2010);
-        openpollen.setPosition(1);
+        openpollen.setPosition(0.55);
         for (DcMotor motor : motors) {
             motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -65,10 +65,10 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
         }
         sleep(3000); //TODO: Adjust depending on partner!!!!!
         //SHOOT!!!!!
-        openpollen.setPosition(1);
+        openpollen.setPosition(0.55);
         ((DcMotorEx) shootLpollen).setVelocity(2010);
         sleep(6000);
-        openpollen.setPosition(0);
+        openpollen.setPosition(0.5);
         sleep(5000);
         ((DcMotorEx) shootLpollen).setVelocity(2000);
         while (opModeIsActive() && motors[0].isBusy()) {
@@ -115,16 +115,16 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
 
 
         //sleep(4000);
-        openpollen.setPosition(0);
+        openpollen.setPosition(0.5);
         sleep(2000);
-        openpollen.setPosition(0);
+        openpollen.setPosition(0.5);
         ((DcMotorEx) shootLpollen).setVelocity(2000);
         while (opModeIsActive() && motors[0].isBusy()) {
             telemetry.addData("Current", motors[0].getCurrentPosition());
             telemetry.update();
         }
         sleep(3000);
-        openpollen.setPosition(1);
+        openpollen.setPosition(0.55);
         turnCC(0.5, 200);
         target = motors[0].getCurrentPosition() - 300;
         //24 inches =1000 ticks, 1000 ticks=90 degree turn 1900

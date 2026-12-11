@@ -139,14 +139,14 @@ public abstract class Movement24371 extends LinearOpMode {
         ((DcMotorEx) shootLpollen).setVelocity(2000);
       }
       if (gamepad2.b) {
-        necteropen.setPosition(1);
+        necteropen.setPosition(0.3);
       } else {
-        necteropen.setPosition(-1);
+        necteropen.setPosition(0.16);
       }
       if (gamepad2.a) {
-        openpollen.setPosition(0);
+        openpollen.setPosition(0.5);
       } else {
-        openpollen.setPosition(1);
+        openpollen.setPosition(0.55);
       }
       if (gamepad1.dpad_down) {
         alignToScoringHive();

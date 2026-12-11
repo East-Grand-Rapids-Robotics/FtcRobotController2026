@@ -48,7 +48,7 @@ public class Thing extends LinearOpMode {
         waitForStart();
         ((DcMotorEx) shootLpollen).setVelocity(2000);
         flowerpick.setPosition(0);
-        openpollen.setPosition(1);
+        openpollen.setPosition(0.55);
         for (DcMotor motor : motors) {
             motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -59,7 +59,7 @@ public class Thing extends LinearOpMode {
         openpollen.setPosition(1);
         ((DcMotorEx) shootLpollen).setVelocity(2010);
         sleep(5000);
-        openpollen.setPosition(0);
+        openpollen.setPosition(0.5);
         ((DcMotorEx) shootLpollen).setVelocity(2000);
         while (opModeIsActive() && motors[0].isBusy()) {
             telemetry.addData("Current", motors[0].getCurrentPosition());
