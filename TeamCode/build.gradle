@@ -24,6 +24,14 @@ android {
     }
 }
 
+repositories {
+    maven { url = 'https://maven.brott.dev/' }   // FTC Dashboard
+}
+
 dependencies {
     implementation project(':FtcRobotController')
+    // FTC Dashboard: browse to http://192.168.43.1:8080/dash while connected to the Control Hub.
+    implementation('com.acmerobotics.dashboard:dashboard:0.6.0') {
+        exclude group: 'org.firstinspires.ftc'   // use the SDK version this project already has
+    }
 }

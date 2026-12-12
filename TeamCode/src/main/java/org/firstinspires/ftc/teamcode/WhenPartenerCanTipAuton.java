@@ -126,6 +126,11 @@ public class WhenPartenerCanTipAuton extends LinearOpMode{
         sleep(3000);
         openpollen.setPosition(0.55);
         turnCC(0.5, 200);
+        while (opModeIsActive() && motors[0].isBusy()) {
+            telemetry.addData("Target", target);
+            telemetry.addData("Current", motors[0].getCurrentPosition());
+            telemetry.update();
+        }
         target = motors[0].getCurrentPosition() - 300;
         //24 inches =1000 ticks, 1000 ticks=90 degree turn 1900
         for (DcMotor motor : motors) {
